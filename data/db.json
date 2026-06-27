@@ -1,0 +1,213 @@
+{
+  "projects": [
+    {
+      "id": "p1",
+      "name": "Website Relaunch",
+      "color": "#FF6B5B",
+      "description": "Redesign and rebuild the marketing site.",
+      "createdAt": "2026-06-27T10:06:06.151Z"
+    },
+    {
+      "id": "p2",
+      "name": "Mobile App v2",
+      "color": "#2FBF8F",
+      "description": "Next major release of the mobile app.",
+      "createdAt": "2026-06-27T10:06:06.151Z"
+    },
+    {
+      "id": "p3",
+      "name": "Internal Tools",
+      "color": "#5B8DEF",
+      "description": "Dashboards and tooling for the ops team.",
+      "createdAt": "2026-06-27T10:06:06.151Z"
+    },
+    {
+      "id": "p_mqw75tes_0sjbvk",
+      "name": "akmal",
+      "description": "asdf",
+      "color": "#FF6B5B",
+      "createdAt": "2026-06-27T10:08:17.188Z"
+    },
+    {
+      "id": "p_mqw78w5z_45ncrn",
+      "name": "akmal",
+      "description": "asdf",
+      "color": "#FF6B5B",
+      "createdAt": "2026-06-27T10:10:40.727Z"
+    },
+    {
+      "id": "p_mqw7cheu_yk4iz1",
+      "name": "asde",
+      "description": "",
+      "color": "#FF6B5B",
+      "createdAt": "2026-06-27T10:13:28.230Z"
+    },
+    {
+      "id": "p_mqw7dpzz_5e3pog",
+      "name": "Backend check",
+      "description": "server test",
+      "color": "#123456",
+      "createdAt": "2026-06-27T10:14:26.015Z"
+    },
+    {
+      "id": "p_mqw7n56f_b5i04k",
+      "name": "asdfgh",
+      "description": "sdfg",
+      "color": "#FF6B5B",
+      "createdAt": "2026-06-27T10:21:45.591Z"
+    },
+    {
+      "id": "p_mqw7u5f4_zbddds",
+      "name": "Asdfg",
+      "description": "",
+      "color": "#FF6B5B",
+      "createdAt": "2026-06-27T10:27:12.496Z"
+    },
+    {
+      "id": "p_mqw7u6kg_0fz0w3",
+      "name": "Asdfg",
+      "description": "",
+      "color": "#FF6B5B",
+      "createdAt": "2026-06-27T10:27:13.984Z"
+    },
+    {
+      "id": "p_mqw7u6os_p7970p",
+      "name": "Asdfg",
+      "description": "",
+      "color": "#FF6B5B",
+      "createdAt": "2026-06-27T10:27:14.140Z"
+    },
+    {
+      "id": "p_mqw7u6ur_pn7vas",
+      "name": "Asdfg",
+      "description": "",
+      "color": "#FF6B5B",
+      "createdAt": "2026-06-27T10:27:14.355Z"
+    },
+    {
+      "id": "p_mqw7zrcx_0kr7jg",
+      "name": "ah",
+      "description": "",
+      "color": "#FF6B5B",
+      "createdAt": "2026-06-27T10:31:34.209Z"
+    },
+    {
+      "id": "p_mqw88ti9_6bdx3n",
+      "name": "QA Test Project",
+      "description": "created by test",
+      "color": "#FF6B5B",
+      "createdAt": "2026-06-27T10:38:36.897Z"
+    },
+    {
+      "id": "p_mqw897wc_cqh7nr",
+      "name": "QA Close Test",
+      "description": "Testing close after create",
+      "color": "#FF6B5B",
+      "createdAt": "2026-06-27T10:38:55.548Z"
+    },
+    {
+      "id": "p_mqw89qo0_z9c0xj",
+      "name": "QA Close Test",
+      "description": "Testing close after create",
+      "color": "#FF6B5B",
+      "createdAt": "2026-06-27T10:39:19.872Z"
+    },
+    {
+      "id": "p_mqw8dpd9_df58ts",
+      "name": "zxcvbnm",
+      "description": "",
+      "color": "#FF6B5B",
+      "createdAt": "2026-06-27T10:42:24.813Z"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "projectId": "p1",
+      "title": "Define sitemap",
+      "description": "Outline pages and navigation.",
+      "status": "done",
+      "priority": "medium",
+      "assignee": "Asha",
+      "dueDate": "2026-06-10",
+      "createdAt": "2026-06-27T10:06:06.151Z"
+    },
+    {
+      "id": "t2",
+      "projectId": "p1",
+      "title": "Design homepage",
+      "description": "High-fidelity mockup for homepage.",
+      "status": "in-progress",
+      "priority": "high",
+      "assignee": "Marco",
+      "dueDate": "2026-07-02",
+      "createdAt": "2026-06-27T10:06:06.151Z"
+    },
+    {
+      "id": "t3",
+      "projectId": "p1",
+      "title": "Set up CMS",
+      "description": "Configure headless CMS content models.",
+      "status": "todo",
+      "priority": "medium",
+      "assignee": "Priya",
+      "dueDate": "2026-07-10",
+      "createdAt": "2026-06-27T10:06:06.151Z"
+    },
+    {
+      "id": "t4",
+      "projectId": "p2",
+      "title": "Offline sync",
+      "description": "Implement local cache + sync queue.",
+      "status": "in-progress",
+      "priority": "high",
+      "assignee": "Diego",
+      "dueDate": "2026-07-05",
+      "createdAt": "2026-06-27T10:06:06.151Z"
+    },
+    {
+      "id": "t5",
+      "projectId": "p2",
+      "title": "Push notifications",
+      "description": "Wire up provider and permission flow.",
+      "status": "todo",
+      "priority": "low",
+      "assignee": "Asha",
+      "dueDate": "2026-07-20",
+      "createdAt": "2026-06-27T10:06:06.151Z"
+    },
+    {
+      "id": "t6",
+      "projectId": "p3",
+      "title": "Audit log viewer",
+      "description": "Searchable table of admin actions.",
+      "status": "todo",
+      "priority": "medium",
+      "assignee": "Marco",
+      "dueDate": "2026-07-15",
+      "createdAt": "2026-06-27T10:06:06.151Z"
+    },
+    {
+      "id": "t7",
+      "projectId": "p3",
+      "title": "Role permissions",
+      "description": "Granular role-based access control.",
+      "status": "done",
+      "priority": "high",
+      "assignee": "Priya",
+      "dueDate": "2026-06-18",
+      "createdAt": "2026-06-27T10:06:06.151Z"
+    },
+    {
+      "id": "t_mqw7dq5l_deaywp",
+      "projectId": "p1",
+      "title": "Backend task",
+      "description": "server test",
+      "status": "todo",
+      "priority": "medium",
+      "assignee": "Test",
+      "dueDate": null,
+      "createdAt": "2026-06-27T10:14:26.217Z"
+    }
+  ]
+}

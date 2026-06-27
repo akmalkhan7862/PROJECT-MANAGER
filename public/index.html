@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Pace — Project Management Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="app">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-name">Pace</span>
+      </div>
+
+      <nav class="nav">
+        <button class="nav-item is-active" data-view="board">
+          <span class="nav-dot"></span> Board
+        </button>
+        <button class="nav-item" data-view="overview">
+          <span class="nav-dot"></span> Overview
+        </button>
+      </nav>
+
+      <div class="sidebar-section">
+        <div class="sidebar-section-head">
+          <span>Projects</span>
+          <button id="newProjectBtn" class="icon-btn" title="New project">+</button>
+        </div>
+        <ul id="projectList" class="project-list"><!-- injected --></ul>
+      </div>
+
+      <div class="sidebar-foot">
+        <span class="mono">v1.0 · local data</span>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="main">
+
+      <header class="topbar">
+        <div>
+          <h1 id="viewTitle">PROJECT MANAGER</h1>
+          <p id="viewSubtitle" class="muted">Everything in motion, at a glance.</p>
+        </div>
+        <div class="topbar-actions">
+          <select id="projectFilter" class="select">
+            <option value="">All projects</option>
+          </select>
+          <button id="newTaskBtn" class="btn btn-primary">+ New task</button>
+        </div>
+      </header>
+
+      <!-- Overview / stats -->
+      <section id="overviewSection" class="overview" hidden>
+        <div class="stat-grid" id="statGrid"><!-- injected --></div>
+        <div class="overview-grid">
+          <div class="panel">
+            <h2>Project completion</h2>
+            <div id="projectRings" class="ring-grid"><!-- injected --></div>
+          </div>
+          <div class="panel">
+            <h2>Status breakdown</h2>
+            <div id="statusBars" class="bars"><!-- injected --></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Kanban board -->
+      <section id="boardSection" class="board">
+        <div class="column" data-status="todo">
+          <div class="column-head">
+            <h2>To do</h2>
+            <span class="count" id="count-todo">0</span>
+          </div>
+          <div class="column-body" id="col-todo"></div>
+        </div>
+        <div class="column" data-status="in-progress">
+          <div class="column-head">
+            <h2>In progress</h2>
+            <span class="count" id="count-in-progress">0</span>
+          </div>
+          <div class="column-body" id="col-in-progress"></div>
+        </div>
+        <div class="column" data-status="done">
+          <div class="column-head">
+            <h2>Done</h2>
+            <span class="count" id="count-done">0</span>
+          </div>
+          <div class="column-body" id="col-done"></div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Task modal -->
+  <div id="taskModal" class="modal-overlay" hidden>
+    <div class="modal">
+      <div class="modal-head">
+        <h2 id="taskModalTitle">New task</h2>
+        <button type="button" class="icon-btn" data-close-modal>&times;</button>
+      </div>
+      <form id="taskForm">
+        <input type="hidden" id="taskId" />
+        <label class="field">
+          <span>Title</span>
+          <input type="text" id="taskTitle" required placeholder="e.g. Wire up auth flow" />
+        </label>
+        <label class="field">
+          <span>Description</span>
+          <textarea id="taskDescription" rows="3" placeholder="Optional detail"></textarea>
+        </label>
+        <div class="field-row">
+          <label class="field">
+            <span>Project</span>
+            <select id="taskProject" required></select>
+          </label>
+          <label class="field">
+            <span>Status</span>
+            <select id="taskStatus">
+              <option value="todo">To do</option>
+              <option value="in-progress">In progress</option>
+              <option value="done">Done</option>
+            </select>
+          </label>
+        </div>
+        <div class="field-row">
+          <label class="field">
+            <span>Priority</span>
+            <select id="taskPriority">
+              <option value="low">Low</option>
+              <option value="medium" selected>Medium</option>
+              <option value="high">High</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Due date</span>
+            <input type="date" id="taskDueDate" />
+          </label>
+        </div>
+        <label class="field">
+          <span>Assignee</span>
+          <input type="text" id="taskAssignee" placeholder="e.g. Priya" />
+        </label>
+
+        <div class="modal-actions">
+          <button type="button" id="deleteTaskBtn" class="btn btn-ghost danger" hidden>Delete task</button>
+          <div class="modal-actions-right">
+            <button type="button" class="btn btn-ghost" data-close-modal>Cancel</button>
+            <button type="submit" class="btn btn-primary">Save task</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Project modal -->
+  <div id="projectModal" class="modal-overlay" hidden>
+    <div class="modal modal-small">
+      <div class="modal-head">
+        <h2>New project</h2>
+        <button type="button" class="icon-btn" data-close-modal>&times;</button>
+      </div>
+      <form id="projectForm">
+        <label class="field">
+          <span>Name</span>
+          <input type="text" id="projectName" required placeholder="e.g. Customer Portal" />
+        </label>
+        <label class="field">
+          <span>Description</span>
+          <textarea id="projectDescription" rows="2" placeholder="Optional"></textarea>
+        </label>
+        <label class="field">
+          <span>Color</span>
+          <div class="color-row" id="colorRow"></div>
+          <input type="hidden" id="projectColor" value="#FF6B5B" />
+        </label>
+        <div class="modal-actions">
+          <div class="modal-actions-right">
+            <button type="button" class="btn btn-ghost" data-close-modal>Cancel</button>
+            <button type="submit" class="btn btn-primary">Create project</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

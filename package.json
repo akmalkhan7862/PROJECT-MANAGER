@@ -1,0 +1,10 @@
+{
+  "name": "pm-dashboard",
+  "version": "1.0.0",
+  "description": "Full-stack Project Management Dashboard (zero-dependency Node http server + vanilla JS frontend)",
+  "main": "server.py",
+  "scripts": {
+    "start": "python server.py"
+  },
+  "dependencies": {}
+}
