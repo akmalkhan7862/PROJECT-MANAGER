@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Pace — Project Management Dashboard
 
 A full-stack project management dashboard: a kanban board for tasks, a project
@@ -138,3 +139,6 @@ route.
 ## License
 
 Free to use and modify for your own projects.
+=======
+# PROJECT-MANAGER
+>>>>>>> fa4b83b1cb4a4ab9cdf1517e0354ad17179e5369
